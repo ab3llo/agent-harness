@@ -11,7 +11,8 @@ import type {
 import type {AssistantMessage, Message, ToolCall, ToolSpec} from './types.ts';
 
 
-export const MODEL = 'inkling-2-mini';
+// inkling-2-mini:26b-a5b-nvfp4  inkling-2-mini:latest
+export const MODEL = 'gemma4:e2b';
 
 
 const ollama = new Ollama();
@@ -68,13 +69,15 @@ const fromOllamaToolCalls = (
 };
 
 
-const callModel = async (messages: Message[],
+export const callModel = async (messages: Message[],
     tools: ToolSpec[],
 ): Promise<AssistantMessage> => {
     const body: ChatRequest & {stream:false} = {
         model: MODEL,
         messages: toOllamaMessages(messages),
         stream: false,
+        keep_alive: '30m',
+        options: {num_ctx: 16384, num_predict: 1024}, //only raise it if your agent needs it
         tools: tools.length > 0 ? tools.map(tool => tool.definition as Tool): undefined,
     };
 
