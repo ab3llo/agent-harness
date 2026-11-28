@@ -1,0 +1,34 @@
+{
+  "name": "jarvis",
+  "version": "1.0.0",
+  "description": "A modern, and extensible TUI for agent harnesses.",
+  "homepage": "https://github.com/ab3llo/agent-harness#readme",
+  "bugs": {
+    "url": "https://github.com/ab3llo/agent-harness/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ab3llo/agent-harness.git"
+  },
+  "author": "antonio bello",
+  "license": "ISC",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ink": "^8.0.0",
+    "ink-text-input": "^6.0.0",
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
