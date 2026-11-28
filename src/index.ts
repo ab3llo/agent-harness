@@ -1,21 +1,37 @@
 import 'dotenv/config';
 
 import {runTui} from './tui/index';
-import {Message} from '../src/types';
-import { callModel } from './ollama';
+import {resolve} from 'node:path';
+import {mkdir, realpath} from 'node:fs/promises';
+import process from 'node:process';
+import {runAgent} from './agent';
+import {AgentHooks, Message} from './types';
 
-const respond = async (message: string) => {
-    const messages: Message[]= [
-        {
-            role:'system',
-            content: 'Your a paleontologist, who is an expert in explaining dinosaurs to children',
-        },
-        {role: 'user', content: message},
-    ];
+const main = async (): Promise<void> => {
+    const configuredRoot = resolve(process.cwd(), 'workspace');
+    await mkdir(configuredRoot, {recursive: true});
+    const workspaceRoot = await realpath(configuredRoot);
+    let messages:Message[] = [];
 
-    const assistant = await callModel(messages, []);
+    const respond = async (message: string, hooks?: AgentHooks):Promise<string> => {
+        const activeHooks: AgentHooks = hooks ?? {
+            emit(){},
+            approve: ()=> Promise.resolve(false),
+        };
 
-    return assistant.content ?? 'No text returned.';
-};
+        const result = await runAgent(
+            message,
+            {...activeHooks, workspaceRoot},
+            messages,
+        )
+        messages = result.messages;
+        return result.answer;
+    };
 
-runTui(respond);
+    runTui(respond);
+}
+
+void main().catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+});

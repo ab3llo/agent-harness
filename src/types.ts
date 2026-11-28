@@ -83,7 +83,7 @@ export interface ChatCompletionResponse {
 }
 
 //returns complete message trace plus final answer
-export interface AgentResult {
+export interface AgentRunResult {
     messages: Message[];
     answer: string;
 }
