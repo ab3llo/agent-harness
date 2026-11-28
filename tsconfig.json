@@ -10,7 +10,8 @@
         "forceConsistentCasingInFileNames": true,
         "noEmit": true,
         "allowImportingTsExtensions": true,
-        "rootDir": "./src"
+        "rootDir": "./src",
+        "types": ["node"]
     },
     "include": ["src/**/*"]
 }
