@@ -1,11 +1,12 @@
 import 'dotenv/config';
-
-import {runTui} from './tui/index';
 import {resolve} from 'node:path';
 import {mkdir, realpath} from 'node:fs/promises';
 import process from 'node:process';
+
+import {runTui} from './tui/index';
 import {runAgent} from './agent';
 import {AgentHooks, Message} from './types';
+import {tools} from './tools';
 
 const main = async (): Promise<void> => {
     const configuredRoot = resolve(process.cwd(), 'workspace');
@@ -23,6 +24,7 @@ const main = async (): Promise<void> => {
             message,
             {...activeHooks, workspaceRoot},
             messages,
+            tools,
         )
         messages = result.messages;
         return result.answer;
